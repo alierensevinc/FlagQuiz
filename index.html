@@ -2,188 +2,355 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flag Quiz - The Ultimate Flag Game</title>
-    <style>
-        /* --- UPDATED COLOR PALETTE --- */
-        :root {
-            --primary-color: #1A237E;      /* Dark Blue for headings */
-            --accent-color: #007AFF;       /* Bright Blue for buttons */
-            --background-color: #F0F4F7;  /* Light Gray-Blue background */
-            --text-primary: #333333;      /* Main text color */
-            --text-secondary: #546E7A;    /* Subdued text color */
-            --white: #FFFFFF;
-            --border-color: #E0E0E0;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        }
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flag Quiz — Guess Every Flag in the World</title>
+    <meta name="description" content="Flag Quiz is a fast, beautiful flag trivia game for iPhone. Daily Challenge, Classic, Timer and Survival modes, smart hints and a full Flag Atlas.">
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-itunes-app" content="app-id=6754269937">
+    <link rel="canonical" href="https://alierensevinc.github.io/FlagQuiz/">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            background-color: var(--background-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 40px 20px;
-        }
-        header img {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px; /* Slightly more modern rounded corners */
-            box-shadow: var(--shadow);
-            margin-right: 20px;
-        }
-        header h1 {
-            font-size: 2.8em;
-            margin: 0;
-            color: var(--primary-color); /* Use dark blue for main title */
-            font-weight: 700;
-        }
-        .hero {
-            text-align: center;
-            padding: 20px;
-        }
-        .hero h2 {
-            font-size: 1.8em;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-        }
-        .hero p {
-            font-size: 1.1em;
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-            color: var(--text-secondary); /* Use secondary text color */
-        }
-        .download-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-block;
-            padding: 14px 28px; /* Slightly larger buttons */
-            background-color: var(--accent-color); /* Use accent color for buttons */
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
-        }
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.4);
-        }
-        .features {
-            padding: 50px 0;
-            text-align: center;
-        }
-        .features h3 {
-            font-size: 2.2em;
-            margin-bottom: 40px;
-            color: var(--primary-color);
-        }
-        .screenshots {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-        .screenshots img {
-            width: 250px;
-            border-radius: 16px; /* Match icon's border-radius */
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
-            border: 1px solid var(--border-color);
-        }
-        .screenshots img:hover {
-            transform: scale(1.05);
-        }
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 40px;
-            border-top: 1px solid var(--border-color);
-        }
-        footer a {
-            color: var(--accent-color);
-            text-decoration: none;
-            margin: 0 10px;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
-        footer p {
-            color: var(--text-secondary);
-        }
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-            }
-            header img {
-                margin-right: 0;
-                margin-bottom: 15px;
-            }
-            header h1 {
-                font-size: 2.2em;
-            }
-            .screenshots img {
-                width: 85%;
-            }
-        }
-    </style>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flag Quiz">
+    <meta property="og:title" content="Flag Quiz — Guess Every Flag in the World">
+    <meta property="og:description" content="Daily Challenge, Classic, Timer and Survival modes. Smart hints, streaks and a full Flag Atlas. Free on the App Store.">
+    <meta property="og:url" content="https://alierensevinc.github.io/FlagQuiz/">
+    <meta property="og:image" content="https://alierensevinc.github.io/FlagQuiz/assets/icons/icon-512.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="stylesheet" href="assets/css/site.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Flag Quiz",
+        "operatingSystem": "iOS",
+        "applicationCategory": "GameApplication",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "downloadUrl": "https://apps.apple.com/us/app/flag-quiz-world-trivia-game/id6754269937"
+    }
+    </script>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <img src="./icon.png" alt="Flag Quiz App Icon">
-            <div>
-                <h1>Flag Quiz</h1>
-            </div>
-        </header>
-
-        <main>
-            <section class="hero">
-                <h2>The Most Fun Way to Learn World Flags</h2>
-                <p>
-                    Test your flag knowledge with various game modes, achieve the highest scores, and improve your geography skills!
-                </p>
-                <div class="download-buttons">
-                    <a href="#" class="btn">Download on the App Store</a>
-                    <a href="#" class="btn">Get it on Google Play</a>
-                </div>
-            </section>
-
-            <section class="features">
-                <div class="screenshots">
-                    <img src="./flagquiz.png" alt="App Screenshot">
-                </div>
-            </section>
-        </main>
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="./"><img src="assets/icons/icon-192.png" alt="" width="34" height="34">Flag Quiz</a>
+        <nav class="nav-links" aria-label="Main">
+            <a href="#features">Features</a>
+            <a href="#screenshots">Screenshots</a>
+            <a class="btn btn-dark btn-sm" href="https://apps.apple.com/us/app/flag-quiz-world-trivia-game/id6754269937" rel="noopener">Get the app</a>
+        </nav>
     </div>
+</header>
 
-    <footer>
-        <p>
-            <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> |
-            <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer">Terms & Conditions</a> |
-            <a href="mailto:sevinc.aeren@gmail.com">Contact Support</a>
-        </p>
-        <p>&copy; 2025 Ali Eren Sevinç. All rights reserved.</p>
-    </footer>
+<main>
+    <section class="hero">
+        <div class="mosaic" aria-hidden="true">
+            <img src="assets/flags/kr.svg" alt="">
+            <img src="assets/flags/es.svg" alt="">
+            <img src="assets/flags/gr.svg" alt="">
+            <img src="assets/flags/gb.svg" alt="">
+            <img src="assets/flags/nl.svg" alt="">
+            <img src="assets/flags/fr.svg" alt="">
+            <img src="assets/flags/us.svg" alt="">
+            <img src="assets/flags/dk.svg" alt="">
+            <img src="assets/flags/ng.svg" alt="">
+            <img src="assets/flags/ar.svg" alt="">
+            <img src="assets/flags/fi.svg" alt="">
+            <img src="assets/flags/eg.svg" alt="">
+            <img src="assets/flags/au.svg" alt="">
+            <img src="assets/flags/be.svg" alt="">
+            <img src="assets/flags/ca.svg" alt="">
+            <img src="assets/flags/se.svg" alt="">
+            <img src="assets/flags/br.svg" alt="">
+            <img src="assets/flags/mx.svg" alt="">
+            <img src="assets/flags/in.svg" alt="">
+            <img src="assets/flags/no.svg" alt="">
+            <img src="assets/flags/ch.svg" alt="">
+            <img src="assets/flags/de.svg" alt="">
+            <img src="assets/flags/ke.svg" alt="">
+            <img src="assets/flags/it.svg" alt="">
+            <img src="assets/flags/pt.svg" alt="">
+            <img src="assets/flags/za.svg" alt="">
+            <img src="assets/flags/nz.svg" alt="">
+            <img src="assets/flags/jp.svg" alt="">
+            <img src="assets/flags/tr.svg" alt="">
+            <img src="assets/flags/ie.svg" alt="">
+            <img src="assets/flags/jp.svg" alt="">
+            <img src="assets/flags/ch.svg" alt="">
+            <img src="assets/flags/es.svg" alt="">
+            <img src="assets/flags/tr.svg" alt="">
+            <img src="assets/flags/fr.svg" alt="">
+            <img src="assets/flags/eg.svg" alt="">
+            <img src="assets/flags/br.svg" alt="">
+            <img src="assets/flags/gr.svg" alt="">
+            <img src="assets/flags/gb.svg" alt="">
+            <img src="assets/flags/pt.svg" alt="">
+            <img src="assets/flags/ke.svg" alt="">
+            <img src="assets/flags/ng.svg" alt="">
+            <img src="assets/flags/in.svg" alt="">
+            <img src="assets/flags/ca.svg" alt="">
+            <img src="assets/flags/nl.svg" alt="">
+            <img src="assets/flags/no.svg" alt="">
+            <img src="assets/flags/us.svg" alt="">
+            <img src="assets/flags/nz.svg" alt="">
+            <img src="assets/flags/mx.svg" alt="">
+            <img src="assets/flags/fi.svg" alt="">
+            <img src="assets/flags/ie.svg" alt="">
+            <img src="assets/flags/ar.svg" alt="">
+            <img src="assets/flags/kr.svg" alt="">
+            <img src="assets/flags/dk.svg" alt="">
+            <img src="assets/flags/de.svg" alt="">
+            <img src="assets/flags/za.svg" alt="">
+            <img src="assets/flags/au.svg" alt="">
+            <img src="assets/flags/be.svg" alt="">
+            <img src="assets/flags/it.svg" alt="">
+            <img src="assets/flags/se.svg" alt="">
+            <img src="assets/flags/kr.svg" alt="">
+            <img src="assets/flags/eg.svg" alt="">
+            <img src="assets/flags/gr.svg" alt="">
+            <img src="assets/flags/ca.svg" alt="">
+            <img src="assets/flags/pt.svg" alt="">
+            <img src="assets/flags/ch.svg" alt="">
+            <img src="assets/flags/mx.svg" alt="">
+            <img src="assets/flags/ie.svg" alt="">
+            <img src="assets/flags/au.svg" alt="">
+            <img src="assets/flags/fi.svg" alt="">
+            <img src="assets/flags/fr.svg" alt="">
+            <img src="assets/flags/in.svg" alt="">
+            <img src="assets/flags/dk.svg" alt="">
+            <img src="assets/flags/za.svg" alt="">
+            <img src="assets/flags/ng.svg" alt="">
+            <img src="assets/flags/de.svg" alt="">
+            <img src="assets/flags/jp.svg" alt="">
+            <img src="assets/flags/tr.svg" alt="">
+            <img src="assets/flags/se.svg" alt="">
+            <img src="assets/flags/nl.svg" alt="">
+            <img src="assets/flags/us.svg" alt="">
+            <img src="assets/flags/no.svg" alt="">
+            <img src="assets/flags/gb.svg" alt="">
+            <img src="assets/flags/br.svg" alt="">
+            <img src="assets/flags/nz.svg" alt="">
+            <img src="assets/flags/ke.svg" alt="">
+            <img src="assets/flags/be.svg" alt="">
+            <img src="assets/flags/ar.svg" alt="">
+            <img src="assets/flags/es.svg" alt="">
+            <img src="assets/flags/it.svg" alt="">
+            <img src="assets/flags/it.svg" alt="">
+            <img src="assets/flags/za.svg" alt="">
+            <img src="assets/flags/se.svg" alt="">
+            <img src="assets/flags/mx.svg" alt="">
+            <img src="assets/flags/ke.svg" alt="">
+            <img src="assets/flags/tr.svg" alt="">
+            <img src="assets/flags/gb.svg" alt="">
+            <img src="assets/flags/kr.svg" alt="">
+            <img src="assets/flags/es.svg" alt="">
+            <img src="assets/flags/jp.svg" alt="">
+            <img src="assets/flags/be.svg" alt="">
+            <img src="assets/flags/fr.svg" alt="">
+            <img src="assets/flags/ng.svg" alt="">
+            <img src="assets/flags/eg.svg" alt="">
+            <img src="assets/flags/no.svg" alt="">
+            <img src="assets/flags/de.svg" alt="">
+            <img src="assets/flags/ch.svg" alt="">
+            <img src="assets/flags/in.svg" alt="">
+            <img src="assets/flags/ie.svg" alt="">
+            <img src="assets/flags/au.svg" alt="">
+            <img src="assets/flags/us.svg" alt="">
+            <img src="assets/flags/pt.svg" alt="">
+            <img src="assets/flags/nl.svg" alt="">
+            <img src="assets/flags/dk.svg" alt="">
+            <img src="assets/flags/ca.svg" alt="">
+            <img src="assets/flags/br.svg" alt="">
+            <img src="assets/flags/nz.svg" alt="">
+            <img src="assets/flags/gr.svg" alt="">
+            <img src="assets/flags/ar.svg" alt="">
+            <img src="assets/flags/fi.svg" alt="">
+            <img src="assets/flags/ng.svg" alt="">
+            <img src="assets/flags/jp.svg" alt="">
+            <img src="assets/flags/be.svg" alt="">
+            <img src="assets/flags/in.svg" alt="">
+            <img src="assets/flags/fi.svg" alt="">
+            <img src="assets/flags/fr.svg" alt="">
+            <img src="assets/flags/dk.svg" alt="">
+            <img src="assets/flags/it.svg" alt="">
+            <img src="assets/flags/gr.svg" alt="">
+            <img src="assets/flags/no.svg" alt="">
+            <img src="assets/flags/nl.svg" alt="">
+            <img src="assets/flags/nz.svg" alt="">
+            <img src="assets/flags/se.svg" alt="">
+            <img src="assets/flags/es.svg" alt="">
+            <img src="assets/flags/pt.svg" alt="">
+            <img src="assets/flags/za.svg" alt="">
+            <img src="assets/flags/eg.svg" alt="">
+            <img src="assets/flags/ie.svg" alt="">
+            <img src="assets/flags/tr.svg" alt="">
+            <img src="assets/flags/ca.svg" alt="">
+            <img src="assets/flags/au.svg" alt="">
+            <img src="assets/flags/br.svg" alt="">
+            <img src="assets/flags/ke.svg" alt="">
+            <img src="assets/flags/mx.svg" alt="">
+            <img src="assets/flags/kr.svg" alt="">
+            <img src="assets/flags/gb.svg" alt="">
+            <img src="assets/flags/ch.svg" alt="">
+            <img src="assets/flags/de.svg" alt="">
+            <img src="assets/flags/ar.svg" alt="">
+            <img src="assets/flags/us.svg" alt="">
+            <img src="assets/flags/tr.svg" alt="">
+            <img src="assets/flags/gr.svg" alt="">
+            <img src="assets/flags/no.svg" alt="">
+            <img src="assets/flags/us.svg" alt="">
+            <img src="assets/flags/mx.svg" alt="">
+            <img src="assets/flags/ar.svg" alt="">
+            <img src="assets/flags/ng.svg" alt="">
+            <img src="assets/flags/au.svg" alt="">
+            <img src="assets/flags/it.svg" alt="">
+            <img src="assets/flags/nz.svg" alt="">
+            <img src="assets/flags/br.svg" alt="">
+            <img src="assets/flags/eg.svg" alt="">
+            <img src="assets/flags/fi.svg" alt="">
+            <img src="assets/flags/za.svg" alt="">
+            <img src="assets/flags/be.svg" alt="">
+            <img src="assets/flags/de.svg" alt="">
+            <img src="assets/flags/jp.svg" alt="">
+            <img src="assets/flags/dk.svg" alt="">
+            <img src="assets/flags/es.svg" alt="">
+            <img src="assets/flags/nl.svg" alt="">
+            <img src="assets/flags/ch.svg" alt="">
+            <img src="assets/flags/gb.svg" alt="">
+            <img src="assets/flags/se.svg" alt="">
+            <img src="assets/flags/pt.svg" alt="">
+            <img src="assets/flags/in.svg" alt="">
+            <img src="assets/flags/ke.svg" alt="">
+            <img src="assets/flags/ca.svg" alt="">
+            <img src="assets/flags/ie.svg" alt="">
+            <img src="assets/flags/kr.svg" alt="">
+            <img src="assets/flags/fr.svg" alt="">
+        </div>
+        <div class="wrap">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="dot"></span>New: Daily Challenge</span>
+                <h1>Guess every flag<br><span>in the world.</span></h1>
+                <p class="lead">Quick rounds, smart hints and a daily challenge that keeps you coming back. The most fun way to learn world flags on iPhone.</p>
+                <div class="hero-cta">
+                    <a class="store" href="https://apps.apple.com/us/app/flag-quiz-world-trivia-game/id6754269937" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+                    <span class="hero-note">Free · No sign-up</span>
+                </div>
+            </div>
+            <div class="phone">
+                <img src="assets/img/app-classic.jpg" alt="Flag Quiz Classic mode on iPhone" width="640" height="1387" fetchpriority="high">
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" aria-label="At a glance">
+        <div class="wrap">
+            <div class="stat"><b>260+</b><span>flags &amp; territories</span></div>
+            <div class="stat"><b>4</b><span>game modes</span></div>
+            <div class="stat"><b>2</b><span>smart hints</span></div>
+            <div class="stat"><b>0</b><span>accounts needed</span></div>
+        </div>
+    </section>
+
+    <section class="block" id="features">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="kicker">Features</span>
+                <h2>Easy to start. Hard to put down.</h2>
+                <p>Pick a mode that fits your mood — a calm daily round or a race against the clock.</p>
+            </div>
+            <div class="grid grid-4">
+                <article class="card featured">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div>
+                    <h3>Daily Challenge<span class="tag">NEW</span></h3>
+                    <p>The same 10 flags for everyone, every day. One shot — make it count.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <h3>Classic</h3>
+                    <p>Three lives. Keep answering until they run out and see how far you get.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+                    <h3>Timer</h3>
+                    <p>60 seconds on the clock. Every wrong answer costs you 2 seconds.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14 0-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+                    <h3>Survival</h3>
+                    <p>Start with 15 seconds. Right answers add +5s, wrong ones take −3s.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>
+                    <h3>Smart hints</h3>
+                    <p>Stuck? Reveal the continent or remove two wrong answers with 50:50.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <h3>Flag Atlas</h3>
+                    <p>Browse every flag, search by name and filter by continent.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 3h12v6a6 6 0 0 1-12 0z"/><path d="M12 15v4M8 21h8"/></svg></div>
+                    <h3>Streaks & stats</h3>
+                    <p>Build answer streaks, beat your high scores and track your accuracy.</p>
+                </article>
+                <article class="card">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+                    <h3>Light & dark</h3>
+                    <p>A clean, native look that follows your system — or pick your favourite.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="screenshots" style="padding-top:0">
+        <div class="wrap section-head">
+            <span class="kicker">Screenshots</span>
+            <h2>Designed for iPhone.</h2>
+            <p>Clean, fast and readable — in light and dark mode.</p>
+        </div>
+        <div class="gallery">
+            <img src="assets/img/screen-1.jpg" alt="Flag Quiz screenshot: Guess 195+ world flags" width="600" height="1300" loading="lazy">
+            <img src="assets/img/screen-2.jpg" alt="Flag Quiz screenshot: Four game modes" width="600" height="1300" loading="lazy">
+            <img src="assets/img/screen-3.jpg" alt="Flag Quiz screenshot: Smart hints: continent and 50:50" width="600" height="1300" loading="lazy">
+            <img src="assets/img/screen-4.jpg" alt="Flag Quiz screenshot: Survival mode with streaks" width="600" height="1300" loading="lazy">
+            <img src="assets/img/screen-5.jpg" alt="Flag Quiz screenshot: Timer mode" width="600" height="1300" loading="lazy">
+        </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+        <div class="wrap">
+            <div class="cta">
+                <div class="cta-left">
+                    <img class="cta-icon" src="assets/icons/icon-192.png" alt="" width="72" height="72">
+                    <div>
+                        <h2>Ready to test yourself?</h2>
+                        <p>Download Flag Quiz for free and play today's challenge.</p>
+                    </div>
+                </div>
+                <a class="store" href="https://apps.apple.com/us/app/flag-quiz-world-trivia-game/id6754269937" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>&copy; 2026 Ali Eren Sevinç</span>
+        <nav aria-label="Legal">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+            <a href="mailto:sevinc.aeren@gmail.com">Contact</a>
+        </nav>
+    </div>
+</footer>
 
 </body>
 </html>
-
